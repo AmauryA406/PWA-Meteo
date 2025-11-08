@@ -1,0 +1,171 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  max-width: 500px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+h1 {
+  text-align: center;
+  color: #667eea;
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+/* Météo */
+.weather {
+  background: linear-gradient(135deg, #f0f4ff 0%, #e8edff 100%);
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #667eea;
+}
+
+/* Ajouter tâche */
+.add-task {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+input {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid #667eea;
+  border-radius: 10px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+input:focus {
+  border-color: #5568d3;
+}
+
+button {
+  padding: 12px 20px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background 0.3s, transform 0.1s;
+}
+
+button:hover {
+  background: #5568d3;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* Liste tâches */
+ul {
+  list-style: none;
+  margin-bottom: 20px;
+}
+
+li {
+  background: #f8f9ff;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+li span {
+  flex: 1;
+  word-break: break-word;
+}
+
+li button {
+  background: #ff6b6b;
+  padding: 8px 12px;
+  font-size: 14px;
+  min-width: auto;
+}
+
+li button:hover {
+  background: #ff5252;
+}
+
+/* Bouton notification */
+.notify-btn {
+  width: 100%;
+  background: #48bb78;
+  margin-bottom: 15px;
+}
+
+.notify-btn:hover {
+  background: #38a169;
+}
+
+/* Status */
+.status {
+  text-align: center;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #e8edff;
+  color: #667eea;
+}
+
+/* Mode hors ligne */
+body.offline .status {
+  background: #fff5f5;
+  color: #ff6b6b;
+}
+
+body.offline .status::before {
+  content: '📡 Mode hors ligne - ';
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  .container {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+}

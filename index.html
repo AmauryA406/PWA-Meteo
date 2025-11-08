@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ToDoList avec météo locale">
+  <meta name="theme-color" content="#667eea">
+  
+  <title>ToDoList Météo</title>
+  
+  <!-- Lien vers le manifest -->
+  <link rel="manifest" href="manifest.json">
+  
+  <!-- Icônes pour iOS -->
+  <link rel="apple-touch-icon" href="icon-192.png">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📝 Ma ToDoList</h1>
+    
+    <!-- Section météo -->
+    <div id="weather" class="weather">
+      <p>🌤️ Chargement météo...</p>
+    </div>
+
+    <!-- Ajouter une tâche -->
+    <div class="add-task">
+      <input 
+        type="text" 
+        id="taskInput" 
+        placeholder="Nouvelle tâche..."
+        onkeypress="if(event.key==='Enter') addTask()"
+      >
+      <button onclick="addTask()">Ajouter</button>
+    </div>
+
+    <!-- Liste des tâches -->
+    <ul id="taskList"></ul>
+
+    <!-- Bouton notification test -->
+    <button onclick="testNotification()" class="notify-btn">
+      🔔 Tester notification
+    </button>
+
+    <!-- Status PWA -->
+    <div id="status" class="status"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
